@@ -1,0 +1,4 @@
+include: "configs/data.yaml"
+
+audit:
+  out_dir: "data/manifests"

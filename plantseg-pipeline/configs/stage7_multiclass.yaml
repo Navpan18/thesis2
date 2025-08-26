@@ -1,0 +1,11 @@
+include: "configs/data.yaml"
+
+stage7:
+  num_classes: 4          # example: 0=bg, 1..3 diseases
+  out_dir: "experiments/stage7_multiclass"
+  epochs: 20
+  batch_size: 2
+  amp: true
+  channels_last: true
+  lr: 3.0e-4
+  weight_decay: 1.0e-4

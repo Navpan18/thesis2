@@ -1,0 +1,12 @@
+logging:
+  level: "INFO"
+  to_stdout: true
+  to_file: true
+  file_name: "train.log"
+
+observability:
+  tensorboard: false  # enable later if needed
+  wandb:
+    enable: false     # safe default
+    project: "plantseg"
+    entity: "your_entity"

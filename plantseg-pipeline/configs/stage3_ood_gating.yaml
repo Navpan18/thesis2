@@ -1,0 +1,20 @@
+include: "configs/data.yaml"
+
+stage3:
+  from_stage1_dir: "experiments/stage1_binary"
+  use_run: "latest.symlink"
+  ckpt_tag: "last_good.symlink"
+
+  # inputs to gate: refined masks from Stage-2 apply step
+  refined_root: "experiments/stage2_cascade/runs"
+  refined_run: "props_val"        # e.g., props_val or props_test
+  refined_subdir: "refined_masks" # where stage2_apply writes masks
+
+  export_root: "experiments/stage3_ood"
+
+  # sweep energy threshold to drop high-uncertainty components
+  energy_sweep:
+    min_tau: -1.5
+    max_tau: -0.1
+    steps: 15
+    min_recall_drop: 0.02  # allow up to 2% recall drop vs ungated

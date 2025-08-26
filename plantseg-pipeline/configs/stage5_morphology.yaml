@@ -1,0 +1,6 @@
+stage5:
+  input_dir: "experiments/stage3_ood/runs/gated_val"   # or stage2 refined dir
+  output_dir: "experiments/stage5_morph/runs/val_refined"
+  min_area: 16           # area opening (pixels)
+  close_kernel: 3        # morphology closing kernel (odd)
+  hole_fill: true        # fill internal holes

@@ -1,0 +1,25 @@
+include: "configs/data.yaml"
+
+stage2:
+  from_stage1_dir: "experiments/stage1_binary"      # where Stage-1 runs live
+  use_run: "latest.symlink"                         # or a specific run dir name
+  ckpt_tag: "last_good.symlink"                     # resolves to epoch_epXXX_end.pt
+  low_threshold: 0.20                               # proposal prob threshold (recall-tilted)
+  min_component_area: 8                             # drop tiny speckles (px)
+
+  export_root: "experiments/stage2_cascade"
+  props_subdir: "proposals"                         # images/test → proposals/
+  crops_size: 128                                   # crop size for verifier
+  iou_label_thr: 0.20                               # label proposals as positive if IoU≥thr with GT
+
+verifier:
+  model: "cnn_tiny"
+  batch_size: 64
+  epochs: 8
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  amp: true
+  channels_last: true
+  hard_negative_ratio: 1.0     # keep up to 1x negatives vs positives
+  val_split: 0.15              # split crops into train/val
+  out_dir: "experiments/stage2_cascade"  # checkpoints + logs live here too

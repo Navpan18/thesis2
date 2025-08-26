@@ -1,0 +1,18 @@
+include: "configs/data.yaml"
+
+stage6:
+  from_stage1_dir: "experiments/stage1_binary"
+  use_run: "latest.symlink"
+  ckpt_tag: "last_good.symlink"
+
+  split: "val"
+  prob_cache: "experiments/stage6_calibrated/runs/val_probs"  # we save .npy probs here
+  export_root: "experiments/stage6_calibrated"
+
+  # operating point targets
+  target_precision: 0.95
+  max_fppi: 1.0
+
+  sweep:
+    thresholds: 129       # number of thresholds in [0,1]
+    min_area: 8           # optional min area during sweep

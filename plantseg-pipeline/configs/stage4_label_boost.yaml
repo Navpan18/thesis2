@@ -1,0 +1,9 @@
+include: "configs/data.yaml"
+
+stage4:
+  bank_dir: "data/synthetic/copy_paste_bank"
+  min_area: 12
+  max_per_image: 20
+  patch_size: 96
+  preview_dir: "data/synthetic/preview"
+  num_previews: 20

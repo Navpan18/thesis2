@@ -1,0 +1,47 @@
+include: "configs/data.yaml"
+
+experiment:
+  out_dir: "experiments/stage1_binary"
+  save_every: 1
+  log_every: 50
+
+train:
+  seed: 27
+  device: "cuda:0"
+  epochs: 30
+  batch_size: 4          # 24GB-safe with 512 tiles + AMP (later)
+  accum_steps: 1
+  amp: true
+  channels_last: true
+  freeze_encoder_epochs: 2
+  grad_clip: 1.0
+
+optim:
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  onecycle:
+    enable: true
+    pct_start: 0.1
+    div_factor: 25.0
+    final_div_factor: 100.0
+
+sampling:
+  pos_tile_prob_schedule: { start: 0.8, end: 0.5, epochs: 20 }
+
+model:
+  encoder_cnn: "efficientnet_b2"
+  encoder_tr:  "none"       # can upgrade to 'swin_tiny' later
+  decoder:     "fpn"
+  attention:   { type: "esca", blocks: 2 }
+  out_channels: 1
+
+loss:
+  focal_tversky: { alpha: 0.3, beta: 0.7, gamma: 1.2, weight: 0.6 }
+  boundary_dt:   { weight: 0.2, max_dist: 3 }
+  weighted_ce:   { weight: 0.2 }  # weights taken from Stage-0 manifest later
+
+val:
+  split: "val"
+  save_preds: true
+  max_images: 100
+  threshold: 0.5
